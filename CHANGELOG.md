@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/anthropics/ClaudeForFoundationModels/compare/0.2.3...0.2.4) (2026-12-21)
+
+
+### Features
+
+* **models:** add Opus 5.6, Sonnet 5.6 and Fable 5.2 ([#47](https://github.com/anthropics/ClaudeForFoundationModels/issues/47)) ([71bb603](https://github.com/anthropics/ClaudeForFoundationModels/commit/71bb603ba5d87bc3c6b6db0d204008a242149256))
+
 ## [0.2.3](https://github.com/anthropics/ClaudeForFoundationModels/compare/0.2.2...0.2.3) (2026-10-07)
 
 
