@@ -73,7 +73,8 @@ public struct ClaudeModel: Sendable, Hashable {
   // (`tool_choice` `any` / `tool`) — a `.required` tool-calling mode is a
   // contract, so it is sent as-is and the API error names the field. Sonnet
   // 5.5 and Haiku 5.5 keep the Sonnet 5 request surface. Opus 5.6 and Sonnet
-  // 5.6 have the same capabilities as Opus 5.5.
+  // 5.6 have the same capabilities as Opus 5.5, and Fable 5.2 has the same as
+  // Fable 5.1.
   public static let opus5_6 = ClaudeModel(
     id: "claude-opus-5-6",
     capabilities: .init(
@@ -112,6 +113,15 @@ public struct ClaudeModel: Sendable, Hashable {
   )
   public static let opus5_5 = ClaudeModel(
     id: "claude-opus-5-5",
+    capabilities: .init(
+      effortLevels: [.low, .medium, .high, .xhigh, .max],
+      adaptiveThinking: true,
+      structuredOutput: true,
+      imageInput: true
+    )
+  )
+  public static let fable5_2 = ClaudeModel(
+    id: "claude-fable-5-2",
     capabilities: .init(
       effortLevels: [.low, .medium, .high, .xhigh, .max],
       adaptiveThinking: true,

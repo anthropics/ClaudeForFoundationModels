@@ -241,8 +241,8 @@ import Testing
       ])
     )
     for model: ClaudeModel in [
-      .opus5_6, .sonnet5_6, .haiku5_5, .sonnet5_5, .opus5_5, .sonnet5, .opus4_8, .opus4_7,
-      .sonnet4_6, .opus4_6,
+      .opus5_6, .sonnet5_6, .fable5_2, .haiku5_5, .sonnet5_5, .opus5_5, .sonnet5, .opus4_8,
+      .opus4_7, .sonnet4_6, .opus4_6,
     ] {
       let built = try RequestBuilder.build(from: request, model: model)
       #expect(built.request.thinking == .adaptive(display: .summarized))
@@ -295,6 +295,11 @@ import Testing
   @Test func `sonnet 5.6 carries its API ID and the Opus 5.5 capabilities`() {
     #expect(ClaudeModel.sonnet5_6.id == "claude-sonnet-5-6")
     #expect(ClaudeModel.sonnet5_6.capabilities == ClaudeModel.opus5_5.capabilities)
+  }
+
+  @Test func `fable 5.2 carries its API ID and the Fable 5.1 capabilities`() {
+    #expect(ClaudeModel.fable5_2.id == "claude-fable-5-2")
+    #expect(ClaudeModel.fable5_2.capabilities == ClaudeModel.fable5_1.capabilities)
   }
 
   @Test func `a schema on a model without structured output fails loudly`() throws {
